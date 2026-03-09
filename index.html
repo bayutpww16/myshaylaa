@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24.03.2026 | Amor Fati</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk, Syne, Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Syne:wght@400;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #1a1214; 
+            --text-main: #f9ecef; 
+            --accent: #e59bb1; 
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            cursor: none; 
+        }
+
+        h1, h2, h3, .font-syne {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(229, 155, 177, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            z-index: 9998;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 1s ease-out;
+        }
+        .loader-text {
+            font-size: clamp(1rem, 2vw, 2rem);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--accent);
+            animation: pulse 2s infinite;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Hide Scrollbar */
+        ::-webkit-scrollbar { display: none; }
+        * { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Typography Effects */
+        .glitch-wrapper {
+            position: relative;
+        }
+        .glitch-text {
+            font-size: clamp(3.5rem, 12vw, 9rem);
+            font-weight: 800;
+            line-height: 1.2; 
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(229, 155, 177, 0.6), -0.025em -0.05em 0 rgba(255, 255, 255, 0.4), 0.025em 0.05em 0 rgba(173, 94, 117, 0.6);
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(229, 155, 177, 0.6), -0.05em -0.025em 0 rgba(255, 255, 255, 0.4), -0.025em 0.05em 0 rgba(173, 94, 117, 0.6); }
+            14% { text-shadow: 0.05em 0 0 rgba(229, 155, 177, 0.6), -0.05em -0.025em 0 rgba(255, 255, 255, 0.4), -0.025em 0.05em 0 rgba(173, 94, 117, 0.6); }
+            15% { text-shadow: -0.05em -0.025em 0 rgba(229, 155, 177, 0.6), 0.025em 0.025em 0 rgba(255, 255, 255, 0.4), -0.05em -0.05em 0 rgba(173, 94, 117, 0.6); }
+            49% { text-shadow: -0.05em -0.025em 0 rgba(229, 155, 177, 0.6), 0.025em 0.025em 0 rgba(255, 255, 255, 0.4), -0.05em -0.05em 0 rgba(173, 94, 117, 0.6); }
+            50% { text-shadow: 0.025em 0.05em 0 rgba(229, 155, 177, 0.6), 0.05em 0 0 rgba(255, 255, 255, 0.4), 0 -0.05em 0 rgba(173, 94, 117, 0.6); }
+            99% { text-shadow: 0.025em 0.05em 0 rgba(229, 155, 177, 0.6), 0.05em 0 0 rgba(255, 255, 255, 0.4), 0 -0.05em 0 rgba(173, 94, 117, 0.6); }
+            100% { text-shadow: -0.025em 0 0 rgba(229, 155, 177, 0.6), -0.025em -0.025em 0 rgba(255, 255, 255, 0.4), -0.025em -0.05em 0 rgba(173, 94, 117, 0.6); }
+        }
+
+        /* Layout & Sections */
+        section {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 2rem 0; /* Fallback padding */
+        }
+
+        .hero-img {
+            position: absolute;
+            width: 120%; 
+            height: 150%;
+            top: -25%;
+            left: -10%;
+            object-fit: cover;
+            opacity: 0.35;
+            z-index: -1;
+            filter: grayscale(80%) sepia(30%) hue-rotate(300deg) contrast(110%);
+        }
+
+        /* Breathe Section Animation */
+        .pulse-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(229, 155, 177, 0.3) 0%, rgba(229, 155, 177, 0) 70%);
+            animation: breathe 8s infinite ease-in-out;
+            position: absolute;
+            z-index: 0;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.8); opacity: 0.3; }
+            50% { transform: scale(2.5); opacity: 0.8; }
+        }
+
+        /* Horizontal Scroll Section */
+        .horizontal-scroll-wrapper {
+            width: 1100vw; /* Diperbarui untuk 11 panel */
+            height: 100vh;
+            display: flex;
+            flex-wrap: nowrap;
+        }
+        .horizontal-panel {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5vw;
+            position: relative;
+        }
+        
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border: 1px solid rgba(229, 155, 177, 0.2);
+            transition: transform 0.3s;
+        }
+        .photo-frame:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(229, 155, 177, 0.3);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s ease;
+        }
+        .photo-frame:hover img {
+            transform: scale(1.05);
+        }
+
+        /* New Class for Video to Maintain Native Aspect Ratio */
+        .video-frame {
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border: 1px solid rgba(229, 155, 177, 0.2);
+            transition: transform 0.3s;
+            height: 50vh;
+            width: fit-content; /* Adjusts width automatically to video */
+            margin: 0 auto;
+            overflow: hidden;
+            background: #000; /* Dark background if video has blank borders */
+        }
+        @media (min-width: 768px) {
+            .video-frame {
+                height: 70vh;
+            }
+        }
+        .video-frame:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(229, 155, 177, 0.3);
+        }
+        .video-frame video {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain; /* Prevents cropping */
+            transition: transform 1.5s ease;
+        }
+        .video-frame:hover video {
+            transform: scale(1.02);
+        }
+
+        .outline-text {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(229, 155, 177, 0.08);
+            font-size: clamp(4rem, 15vw, 12rem);
+            position: absolute;
+            z-index: 0;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* Cosmic Orbs (Astra Section) */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(229, 155, 177, 0.4) 0%, transparent 60%);
+            animation: floatOrb 15s infinite ease-in-out alternate;
+            filter: blur(8px);
+            z-index: 0;
+        }
+        .orb-1 { width: 300px; height: 300px; top: -10%; left: 10%; animation-delay: 0s; }
+        .orb-2 { width: 400px; height: 400px; bottom: -20%; right: -5%; animation-delay: -5s; }
+        .orb-3 { width: 200px; height: 200px; top: 40%; left: 60%; animation-delay: -10s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(50px, -80px) scale(1.2); opacity: 0.6; }
+        }
+
+        /* Sympatheia Soul Circles (Romance Section) */
+        .soul-circle {
+            width: clamp(150px, 30vw, 300px);
+            height: clamp(150px, 30vw, 300px);
+            border-radius: 50%;
+            position: absolute;
+            mix-blend-mode: screen;
+            filter: blur(15px);
+        }
+        @keyframes mergeSouls1 {
+            0%, 100% { transform: translateX(-30px) scale(1); opacity: 0.5; }
+            50% { transform: translateX(30px) scale(1.1); opacity: 0.8; }
+        }
+        @keyframes mergeSouls2 {
+            0%, 100% { transform: translateX(30px) scale(1); opacity: 0.5; }
+            50% { transform: translateX(-30px) scale(1.1); opacity: 0.8; }
+        }
+
+        /* Letter Cards (Epistulae) */
+        .letter-card {
+            background: rgba(43, 28, 34, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 155, 177, 0.15);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(229, 155, 177, 0.1), transparent);
+            transform: skewX(-20deg);
+            transition: 0.5s;
+        }
+        .letter-card:hover::before {
+            left: 150%;
+        }
+        .letter-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(229, 155, 177, 0.4);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 20px rgba(229, 155, 177, 0.1);
+        }
+
+        /* Oraculum Interactive Section */
+        #oracle-btn {
+            background: linear-gradient(135deg, rgba(229, 155, 177, 0.2), rgba(173, 94, 117, 0.2));
+            border: 1px solid rgba(229, 155, 177, 0.4);
+            box-shadow: 0 0 20px rgba(229, 155, 177, 0.1);
+            transition: all 0.3s ease;
+        }
+        #oracle-btn:hover {
+            box-shadow: 0 0 30px rgba(229, 155, 177, 0.3);
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(229, 155, 177, 0.3), rgba(173, 94, 117, 0.3));
+        }
+
+        /* Video Section */
+        .video-container {
+            width: 90vw;
+            max-width: 1000px;
+            aspect-ratio: 16/9;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 40px rgba(229, 155, 177, 0.15);
+            border: 1px solid rgba(229, 155, 177, 0.3);
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(20%) hue-rotate(320deg);
+        }
+
+        .grain {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9997;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .countdown-box {
+            backdrop-filter: blur(10px);
+            background: rgba(229, 155, 177, 0.05);
+            border: 1px solid rgba(229, 155, 177, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Cinematic Grain Overlay -->
+    <div class="grain"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="font-syne loader-text text-rose-300">Merenungkan Waktu...</div>
+        <div class="mt-4 w-48 md:w-64 h-1 bg-rose-950 rounded-full overflow-hidden">
+            <div id="loader-bar" class="h-full bg-rose-400 w-0 transition-all duration-300"></div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-cinematic-ambient-piano-996.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 w-12 h-12 rounded-full border border-rose-300/30 bg-[#1a1214]/60 backdrop-blur flex items-center justify-center text-xs tracking-widest hover:border-rose-400 text-rose-200 transition-colors">
+        PLAY
+    </button>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+        
+        <!-- SECTION 1: HERO -->
+        <section id="hero" class="flex-col text-center">
+            <!-- HERO IMAGE (1 of 9 photos) -->
+            <img src="assets/1 (9).jpg" class="hero-img" data-speed="0.8" alt="Background">
+            
+            <div class="z-10 flex flex-col items-center px-4 mt-12 md:mt-20 relative" data-speed="1.05">
+                <p class="text-xs md:text-sm font-semibold tracking-[0.5em] text-rose-200/70 mb-4 uppercase">Amor Fati</p>
+                <div class="glitch-wrapper mb-8">
+                    <h1 class="glitch-text text-rose-100 font-syne">24 MARET<br>2026</h1>
+                </div>
+                <p class="mt-4 md:mt-8 text-lg md:text-3xl text-rose-300 font-serif-elegant italic max-w-2xl px-4">
+                    "Tidak ada yang terjadi secara kebetulan. Semuanya adalah bagian dari jalinan logos kosmik yang agung."
+                    <br><span class="text-xs md:text-sm font-sans tracking-widest uppercase mt-4 block opacity-60">— Marcus Aurelius</span>
+                </p>
+            </div>
+
+            <div class="absolute bottom-12 md:bottom-10 animate-bounce text-[10px] md:text-xs font-semibold tracking-[0.2em] text-rose-200/50 uppercase">
+                Gulir Untuk Kebijaksanaan
+            </div>
+        </section>
+
+        <!-- SECTION 2: COUNTDOWN -->
+        <section id="countdown-section" class="flex-col bg-[#1f1518] py-20 px-4">
+            <h2 class="outline-text font-syne font-bold" style="top: 10%; left: -5%;" data-speed="0.8">TEMPUS</h2>
+            <h2 class="outline-text font-syne font-bold" style="bottom: 10%; right: -5%;" data-speed="1.3">FUGIT</h2>
+            
+            <div class="z-10 text-center w-full max-w-4xl mx-auto">
+                <h3 class="text-3xl md:text-5xl font-syne mb-4 text-rose-100">Memento Mori</h3>
+                <p class="text-rose-300/80 font-serif-elegant italic mb-12 text-sm md:text-lg">"Ingatlah bahwa engkau fana, maka hargailah setiap detiknya."</p>
+                
+                <div class="flex flex-wrap gap-4 md:gap-8 justify-center">
+                    <div class="countdown-box p-4 md:p-8 rounded-2xl flex flex-col items-center min-w-[80px] md:min-w-[120px]">
+                        <span id="days" class="text-4xl md:text-7xl font-bold font-syne text-rose-300">00</span>
+                        <span class="text-[10px] md:text-sm font-semibold tracking-widest uppercase mt-2 text-rose-200/60">Hari</span>
+                    </div>
+                    <div class="countdown-box p-4 md:p-8 rounded-2xl flex flex-col items-center min-w-[80px] md:min-w-[120px]">
+                        <span id="hours" class="text-4xl md:text-7xl font-bold font-syne text-rose-100">00</span>
+                        <span class="text-[10px] md:text-sm font-semibold tracking-widest uppercase mt-2 text-rose-200/60">Jam</span>
+                    </div>
+                    <div class="countdown-box p-4 md:p-8 rounded-2xl flex flex-col items-center min-w-[80px] md:min-w-[120px]">
+                        <span id="mins" class="text-4xl md:text-7xl font-bold font-syne text-rose-100">00</span>
+                        <span class="text-[10px] md:text-sm font-semibold tracking-widest uppercase mt-2 text-rose-200/60">Menit</span>
+                    </div>
+                    <div class="countdown-box p-4 md:p-8 rounded-2xl flex flex-col items-center min-w-[80px] md:min-w-[120px]">
+                        <span id="secs" class="text-4xl md:text-7xl font-bold font-syne text-rose-300">00</span>
+                        <span class="text-[10px] md:text-sm font-semibold tracking-widest uppercase mt-2 text-rose-200/60">Detik</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: HIC ET NUNC (Breathe) -->
+        <section id="breathe-section" class="flex-col bg-[#140c0f] relative py-32">
+            <div class="pulse-circle"></div>
+            
+            <div class="z-10 flex flex-col items-center text-center max-w-2xl px-6" data-speed="1.1">
+                <h3 class="text-xs md:text-sm font-semibold tracking-[0.4em] text-rose-400 uppercase mb-6">Tarik Napas</h3>
+                <h2 class="text-4xl md:text-7xl font-syne text-rose-100 mb-8">Hic et Nunc</h2>
+                <div class="w-16 h-px bg-rose-400/50 mb-8"></div>
+                <p class="text-lg md:text-2xl text-rose-200/80 font-serif-elegant italic leading-relaxed">
+                    "Jangan membiarkan pandangan masa depan meresahkanmu. Jangan meratapi masa lalu yang telah pergi. Bertemu dengan masa kini adalah satu-satunya tujuan keberadaanmu."
+                </p>
+                <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/50 uppercase tracking-widest">— Epictetus</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: HORIZONTAL GALLERY (MEMORIES) -->
+        <div id="gallery-container" style="overflow-x: hidden;">
+            <div class="horizontal-scroll-wrapper bg-[#1a1214]">
+                
+                <!-- Panel 1 (Photo 2) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute top-20 left-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA I</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (1).jpg" alt="Memori 1">
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:p-8">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Kebajikan & Waktu</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Bukan seberapa lama kita hidup, melainkan seberapa mulia kita mengisinya. Kehidupan yang singkat cukup panjang jika dijalani dengan kebajikan."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Lucius Annaeus Seneca</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2 (Photo 3) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute bottom-20 right-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA II</h2>
+                    <div class="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 p-4 md:p-8 md:text-right">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Ketenangan Jiwa</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Bukan hal-hal di luar sana yang mengganggu kedamaian kita, melainkan interpretasi dan penilaian kita sendiri tentangnya."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Epictetus</p>
+                        </div>
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (2).jpg" alt="Memori 2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3 (Photo 4) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute top-20 left-1/2 -translate-x-1/2 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA III</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (3).jpg" alt="Memori 3">
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:p-8">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Jalinan Kemanusiaan</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Manusia ada demi satu sama lain. Maka ajari mereka, atau bersabarlah dengan mereka."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Marcus Aurelius</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 4 (Photo 5) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute bottom-20 left-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA IV</h2>
+                    <div class="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 p-4 md:p-8 md:text-right">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Obstaculum</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Rintangan dalam bertindak memajukan tindakan. Apa yang menghalangi jalan justru menjadi jalan itu sendiri."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Marcus Aurelius</p>
+                        </div>
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (4).jpg" alt="Memori 4">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Panel 5 (Photo 6) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute top-20 right-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA V</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (5).jpg" alt="Memori 5">
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:p-8">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Menerima Takdir</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Nasib menuntun mereka yang rela dan bersedia, serta menyeret mereka yang enggan dan menolak."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Seneca</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 6 (Photo 7) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute bottom-20 left-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA VI</h2>
+                    <div class="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 p-4 md:p-8 md:text-right">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Kekuatan Sejati</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Tidak ada yang lebih kuat dari jiwa yang mempertahankan ketenangannya di tengah badai kehidupan."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Seneca</p>
+                        </div>
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (6).jpg" alt="Memori 6">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 7 (Photo 8) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute top-20 right-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA VII</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (7).jpg" alt="Memori 7">
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:p-8">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Keindahan Sesaat</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Sadarilah bahwa segala sesuatu itu sementara, maka engkau akan mencintainya dengan lebih tulus tanpa rasa takut."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Marcus Aurelius</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 8 (Menggunakan Gambar 1 (8)) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute bottom-20 left-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA VIII</h2>
+                    <div class="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 p-4 md:p-8 md:text-right">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Sebuah Epilog</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Kehidupan ini bagaikan sebuah sandiwara teater; bukan panjangnya yang dinilai, melainkan keunggulan aktingnya."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Seneca</p>
+                        </div>
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <!-- DIKEMBALIKAN KE GAMBAR 1 (8) -->
+                            <img src="assets/1 (8).jpg" alt="Memori 8">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 9 (Photo 9 - Gambar 1 (9)) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute top-20 right-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA IX</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 photo-frame h-[40vh] md:h-[60vh]">
+                            <img src="assets/1 (9).jpg" alt="Memori 9">
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:p-8">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Harmoni Semesta</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Siapa pun yang selaras dengan Alam Semesta, akan selalu menemukan keindahan yang mekar, bahkan dalam keheningan yang paling sederhana."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Marcus Aurelius</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 10 (Video 1 - Konsep ukuran asli) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute bottom-20 left-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA X</h2>
+                    <div class="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 p-4 md:p-8 md:text-right">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Aliran Waktu</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Waktu adalah sungai yang deras; ia membawa pergi apa yang baru saja tiba, dan menggantinya dengan yang baru."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Marcus Aurelius</p>
+                        </div>
+                        <div class="w-full md:w-1/2 flex justify-center md:justify-start">
+                            <div class="video-frame">
+                                <video autoplay loop muted playsinline>
+                                    <source src="assets/VID-20260307-WA0014.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 11 (Video 2 - Konsep ukuran asli) -->
+                <div class="horizontal-panel">
+                    <h2 class="absolute top-20 right-10 text-5xl md:text-8xl font-syne opacity-10 text-rose-300">ACTA XI</h2>
+                    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full max-w-6xl z-10">
+                        <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+                            <div class="video-frame">
+                                <video autoplay loop muted playsinline>
+                                    <source src="assets/VID-20260307-WA0015.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 md:p-8">
+                            <h3 class="text-3xl md:text-5xl font-syne font-bold mb-4 text-rose-300">Melodi Kehidupan</h3>
+                            <p class="text-rose-100/80 text-lg md:text-xl leading-relaxed font-serif-elegant italic">
+                                "Menarilah bersama irama alam semesta, sebab setiap detik yang berlalu adalah tarian yang tak akan terulang."
+                            </p>
+                            <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Seneca</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECTION 5: ASTRA (Cosmos & Stardust) -->
+        <section id="astra" class="flex-col bg-[#110b0d] pt-48 md:pt-64 pb-32 relative overflow-hidden">
+            <!-- Floating Orbs -->
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            
+            <div class="z-10 text-center max-w-3xl px-6 mt-12" data-speed="1.2">
+                <h3 class="text-xs md:text-sm font-semibold tracking-[0.5em] text-rose-400 uppercase mb-8">Logos Kosmik</h3>
+                <h2 class="text-4xl md:text-6xl font-syne text-rose-100 mb-8 leading-tight">
+                    Engkau Terbuat<br>Dari Debu Bintang
+                </h2>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-rose-400 to-transparent mx-auto mb-8"></div>
+                <p class="text-lg md:text-2xl text-rose-200/80 font-serif-elegant italic leading-relaxed">
+                    "Sering-seringlah menatap bintang-bintang di langit seolah-olah engkau melayang bersama mereka. Pikiran seperti itu akan membersihkan jiwamu dari kotoran kehidupan di bumi."
+                </p>
+                <p class="text-xs md:text-sm mt-8 font-semibold text-rose-300/50 uppercase tracking-widest">— Marcus Aurelius</p>
+            </div>
+        </section>
+
+        <!-- SECTION 6 (NEW): SYMPATHEIA (Romantic Connection) -->
+        <section id="sympatheia" class="flex-col bg-[#170e12] py-40 relative overflow-hidden">
+            <!-- Merging Souls Animation -->
+            <div class="absolute inset-0 flex justify-center items-center opacity-70 z-0">
+                <div class="soul-circle bg-rose-400/30" style="animation: mergeSouls1 8s infinite ease-in-out;"></div>
+                <div class="soul-circle bg-pink-500/20" style="animation: mergeSouls2 8s infinite ease-in-out;"></div>
+            </div>
+            
+            <div class="z-10 text-center max-w-3xl px-6" data-speed="1.1">
+                <h3 class="text-xs md:text-sm font-semibold tracking-[0.5em] text-rose-400 uppercase mb-6">Sympatheia</h3>
+                <h2 class="text-3xl md:text-5xl font-syne text-rose-100 mb-8">
+                    Jalinan Dua Jiwa
+                </h2>
+                <div class="w-16 h-px bg-rose-400/50 mx-auto mb-8"></div>
+                <p class="text-2xl md:text-4xl text-rose-200/90 font-serif-elegant italic leading-relaxed mb-6">
+                    "Si vis amari, ama."
+                </p>
+                <p class="text-base md:text-xl text-rose-200/70 font-serif-elegant italic leading-relaxed">
+                    (Jika engkau ingin dicintai, maka mencintailah.)
+                </p>
+                <p class="text-xs md:text-sm mt-10 font-semibold text-rose-300/50 uppercase tracking-widest">— Lucius Annaeus Seneca</p>
+                <p class="mt-8 text-sm md:text-base font-light text-rose-100/60 max-w-xl mx-auto">
+                    Kita tidak dipertemukan oleh kebetulan semata, melainkan oleh harmoni alam semesta yang telah merajut benang takdir sejak awal waktu.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 7: EPISTULAE (Letter Cards) -->
+        <section id="epistulae" class="flex-col bg-[#1f1518] py-20 md:py-32 px-4 relative">
+            <h2 class="outline-text font-syne font-bold" style="top: 2%; left: 0;" data-speed="1.05">EPISTULAE</h2>
+            
+            <div class="z-10 w-full max-w-6xl mx-auto flex flex-col items-center relative pt-8">
+                <div class="text-center mb-12 md:mb-16 relative">
+                    <h2 class="text-4xl md:text-6xl font-syne text-rose-300 mb-4">Pilar Kebijaksanaan</h2>
+                    <p class="text-sm md:text-base text-rose-200/60 font-serif-elegant italic">Surat-surat yang tak lekang oleh waktu, untuk bekal usia barumu.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 w-full relative">
+                    <!-- Card 1 -->
+                    <div class="letter-card group cursor-pointer">
+                        <h3 class="text-2xl md:text-3xl font-syne text-rose-200 mb-4 flex items-center gap-4">
+                            <span class="text-rose-400">I.</span> Aequanimitas
+                        </h3>
+                        <div class="h-px w-12 bg-rose-400/30 mb-6 transition-all duration-300 group-hover:w-full"></div>
+                        <p class="text-rose-100/80 font-serif-elegant italic text-base md:text-lg leading-relaxed">
+                            "Pikiran yang terbebas dari nafsu dan kekhawatiran adalah sebuah benteng. Manusia tidak memiliki tempat bernaung yang lebih aman dari itu."
+                        </p>
+                        <p class="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-rose-300/50 mt-6 text-right">— Marcus Aurelius</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="letter-card group cursor-pointer md:mt-12">
+                        <h3 class="text-2xl md:text-3xl font-syne text-rose-200 mb-4 flex items-center gap-4">
+                            <span class="text-rose-400">II.</span> Virtus
+                        </h3>
+                        <div class="h-px w-12 bg-rose-400/30 mb-6 transition-all duration-300 group-hover:w-full"></div>
+                        <p class="text-rose-100/80 font-serif-elegant italic text-base md:text-lg leading-relaxed">
+                            "Keberanian sejati adalah mengetahui apa yang tidak patut ditakuti. Taklukkan dirimu sendiri, maka engkau telah menaklukkan segalanya."
+                        </p>
+                        <p class="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-rose-300/50 mt-6 text-right">— Epictetus</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="letter-card group cursor-pointer md:mt-24">
+                        <h3 class="text-2xl md:text-3xl font-syne text-rose-200 mb-4 flex items-center gap-4">
+                            <span class="text-rose-400">III.</span> Memento Vivere
+                        </h3>
+                        <div class="h-px w-12 bg-rose-400/30 mb-6 transition-all duration-300 group-hover:w-full"></div>
+                        <p class="text-rose-100/80 font-serif-elegant italic text-base md:text-lg leading-relaxed">
+                            "Mengingat kematian (Memento Mori) memang penting, tapi jangan lupa untuk benar-benar hidup (Memento Vivere) selama engkau masih bernapas."
+                        </p>
+                        <p class="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-rose-300/50 mt-6 text-right">— Seneca</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: VIDEO MOMENTS (PARALLAX) -->
+        <section id="video-section" class="flex-col bg-[#170f12] py-20 md:py-32">
+            <h2 class="outline-text font-syne font-bold" style="top: 20%; left: 10%;" data-speed="1.1">MEMORIA</h2>
+            <div class="z-10 flex flex-col items-center w-full px-4 relative">
+                <!-- UKURAN TEKS DI PERBESAR DI BAWAH INI -->
+                <p class="text-rose-400 font-semibold tracking-[0.3em] uppercase mb-8 text-base md:text-xl lg:text-2xl">生日快乐 My Shayla</p>
+                
+                <div class="video-container mb-8 md:mb-16">
+                    <!-- VIDEO UTAMA (1 of 2 videos) -->
+                    <video autoplay loop muted playsinline>
+                        <source src="assets/0309 (4).mp4" type="video/mp4">
+                        Browser Anda tidak mendukung tag video.
+                    </video>
+                </div>
+                <p class="text-rose-200/80 font-serif-elegant italic text-base md:text-lg text-center max-w-3xl px-4 relative">
+                    "Terimalah hal-hal yang diikatkan takdir padamu, dan cintailah orang-orang yang bersama siapa takdir menyatukanmu, tapi lakukanlah dengan sepenuh hati."
+                </p>
+                <p class="text-xs md:text-sm mt-8 font-semibold text-rose-300/60 uppercase tracking-widest relative">— Marcus Aurelius</p>
+            </div>
+        </section>
+
+        <!-- SECTION 9: ORACULUM (Interactive Wisdom) -->
+        <section id="oraculum" class="flex-col bg-[#140c0f] pt-48 md:pt-64 pb-20 md:pb-32 text-center px-4 relative">
+            <h2 class="outline-text font-syne font-bold" style="top: 30%; right: -5%;" data-speed="1.3">SAPIENTIA</h2>
+            
+            <div class="z-10 max-w-2xl mx-auto relative mt-12">
+                <h3 class="text-xs md:text-sm font-semibold tracking-[0.4em] text-rose-400 uppercase mb-4">Sang Oracle</h3>
+                <h2 class="text-4xl md:text-5xl font-syne text-rose-100 mb-12">Pesan Untuk Hari Esok</h2>
+                
+                <button id="oracle-btn" class="px-6 py-3 md:px-8 md:py-4 rounded-full text-rose-100 font-semibold tracking-widest uppercase text-xs md:text-sm cursor-pointer mb-12 relative overflow-hidden group">
+                    <span class="relative z-10">Ungkap Kebijaksanaan</span>
+                    <div class="absolute inset-0 bg-rose-400/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                </button>
+
+                <div id="oracle-display" class="min-h-[150px] opacity-0 transition-opacity duration-700">
+                    <p id="oracle-text" class="text-xl md:text-3xl text-rose-200/90 font-serif-elegant italic leading-relaxed mb-4">
+                        "Pesan akan muncul di sini."
+                    </p>
+                    <p id="oracle-author" class="text-xs md:text-sm font-semibold text-rose-400/80 uppercase tracking-widest">— Penulis</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 10 (NEW): AMOR VINCIT OMNIA (The Romantic Climax) -->
+        <section id="amor" class="flex-col bg-[#11080b] pt-48 md:pt-64 pb-32 text-center relative min-h-[80vh]">
+            <div class="z-10 max-w-4xl px-6 flex flex-col items-center justify-center h-full mt-12" data-speed="1.15">
+                <h2 class="text-5xl md:text-8xl text-rose-300 font-serif-elegant italic mb-8 drop-shadow-[0_0_15px_rgba(229,155,177,0.3)]">
+                    "Omnia vincit amor; <br>et nos cedamus amori."
+                </h2>
+                <p class="text-base md:text-xl text-rose-200/80 font-serif-elegant italic leading-relaxed mb-8">
+                    (Cinta menaklukkan segalanya; <br>dan biarlah kita menyerah pada cinta.)
+                </p>
+                <div class="w-12 h-12 border-t border-r border-rose-400/50 transform rotate-[-45deg] mb-6 mt-4"></div>
+                <p class="text-xs md:text-sm font-semibold text-rose-300/50 uppercase tracking-widest">— Publius Vergilius Maro (Virgil)</p>
+            </div>
+        </section>
+
+        <!-- SECTION 11: THE WISH (FINALE) -->
+        <section id="finale" class="flex-col text-center relative py-20 md:py-32">
+            <div class="absolute inset-0 bg-gradient-to-t from-rose-900/10 to-transparent pointer-events-none"></div>
+            
+            <div class="z-10 w-[90%] max-w-4xl px-4 py-12 md:py-20 bg-[#2b1c22]/40 backdrop-blur-md rounded-3xl border border-rose-300/10 message-box opacity-0 transform translate-y-10 transition-all duration-1000">
+                <h2 class="text-4xl md:text-7xl font-syne mb-6 md:mb-8 text-transparent bg-clip-text bg-gradient-to-r from-rose-300 to-pink-400">Selamat<br>Merayakan Kehidupan</h2>
+                <div class="w-16 md:w-24 h-1 bg-gradient-to-r from-rose-400 to-transparent mx-auto mb-6 md:mb-8"></div>
+                
+                <p class="text-base md:text-2xl text-rose-100/90 leading-relaxed font-light mb-6 md:mb-8">
+                    Di tahun 2026 ini, semoga engkau menemukan ketenangan dalam apa yang tak bisa kau kendalikan, dan keberanian teguh untuk mengubah apa yang kau bisa.
+                </p>
+                <p class="text-xl md:text-3xl text-rose-300 font-serif-elegant italic mb-2">
+                    "Vivere est cogitare." <br>
+                    <span class="text-sm md:text-lg text-rose-200/70 block mt-2">(Hidup berarti menggunakan akal budi.)</span>
+                </p>
+                <p class="text-xs md:text-sm mt-6 font-semibold text-rose-300/60 uppercase tracking-widest">— Marcus Tullius Cicero</p>
+                
+                <div class="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-rose-300/10">
+                    <p class="text-[10px] md:text-sm font-semibold tracking-widest text-rose-300/40 uppercase">24.03.2026 • Terpahat dalam Kebijaksanaan</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts: GSAP & Lenis for Smooth Parallax -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        // 1. PRELOADER & INITIALIZATION
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const loaderBar = document.getElementById('loader-bar');
+            
+            // Animate loader bar
+            setTimeout(() => { loaderBar.style.width = '100%'; }, 100);
+
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    initAnimations();
+                }, 1000);
+            }, 2000);
+        });
+
+        // 2. CUSTOM CURSOR
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            
+            // Outline lags a bit for cool effect
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Add hover effect for links/buttons/images
+        const hoverTargets = document.querySelectorAll('button, .photo-frame, .video-frame, video, .letter-card');
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(229, 155, 177, 0.15)';
+            });
+            target.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // 3. AUDIO TOGGLE
+        const bgMusic = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.innerText = 'PLAY';
+                musicToggle.classList.remove('text-rose-400', 'border-rose-400');
+            } else {
+                bgMusic.play();
+                musicToggle.innerText = 'PAUSE';
+                musicToggle.classList.add('text-rose-400', 'border-rose-400');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 4. COUNTDOWN LOGIC
+        const targetDate = new Date("Mar 24, 2026 00:00:00").getTime();
+        
+        const updateCountdown = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('mins').innerText = "00";
+                document.getElementById('secs').innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('mins').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('secs').innerText = seconds.toString().padStart(2, '0');
+        }, 1000);
+
+        // 5. ORACULUM LOGIC (Random Stoic Quotes)
+        const oraculumBtn = document.getElementById('oracle-btn');
+        const oracleDisplay = document.getElementById('oracle-display');
+        const oracleText = document.getElementById('oracle-text');
+        const oracleAuthor = document.getElementById('oracle-author');
+
+        const stoicQuotes = [
+            { text: "Cinta sejati tidak diukur dari seberapa lama engkau telah mengenalnya, melainkan seberapa besar engkau bersedia berkorban untuknya.", author: "Seneca" },
+            { text: "Dia yang mencintai dengan tulus, akan menemukan keabadian dalam momen yang sesaat.", author: "Marcus Aurelius" },
+            { text: "Jangan mencari seseorang untuk melengkapi kekosonganmu, tapi temukanlah seseorang yang bisa kau cintai meski kau sudah utuh.", author: "Epictetus" },
+            { text: "Kekuatan terbesar di alam semesta bukanlah kekuatan pedang, melainkan kelembutan hati yang mencintai.", author: "Seneca" },
+            { text: "Terimalah takdir yang membawanya kepadamu, dan cintailah dia dengan seluruh jiwamu, karena itulah tugas sejati seorang manusia.", author: "Marcus Aurelius" },
+            { text: "Cinta mengajarkan kita bahwa kerentanan bukanlah kelemahan, melainkan keberanian yang paling murni.", author: "Seneca" }
+        ];
+
+        oraculumBtn.addEventListener('click', () => {
+            oracleDisplay.style.opacity = '0';
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * stoicQuotes.length);
+                const quote = stoicQuotes[randomIndex];
+                oracleText.innerText = `"${quote.text}"`;
+                oracleAuthor.innerText = `— ${quote.author}`;
+                oracleDisplay.style.opacity = '1';
+                oraculumBtn.querySelector('span').innerText = "Cari Makna Lainnya";
+            }, 700);
+        });
+
+        // 6. SMOOTH SCROLL & GSAP ANIMATIONS
+        function initAnimations() {
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time)=>{
+                lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0, 0);
+
+            // GSAP Parallax Logic
+            gsap.utils.toArray('[data-speed]').forEach(layer => {
+                const speed = parseFloat(layer.getAttribute('data-speed'));
+                const trigger = layer.closest('section') || document.body;
+                const isHero = trigger.id === 'hero'; 
+                
+                gsap.fromTo(layer, 
+                    { y: 0 }, 
+                    {
+                        y: () => (1 - speed) * window.innerHeight,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: trigger,
+                            start: isHero ? "top top" : "top bottom",
+                            end: "bottom top",
+                            scrub: true,
+                            invalidateOnRefresh: true
+                        }
+                    }
+                );
+            });
+
+            // Horizontal Scroll Section
+            const horizontalWrapper = document.querySelector('.horizontal-scroll-wrapper');
+            const galleryContainer = document.getElementById('gallery-container');
+            
+            function getScrollAmount() {
+                let wrapperWidth = horizontalWrapper.scrollWidth;
+                return -(wrapperWidth - window.innerWidth);
+            }
+
+            const tween = gsap.to(horizontalWrapper, {
+                x: getScrollAmount,
+                ease: "none"
+            });
+
+            ScrollTrigger.create({
+                trigger: galleryContainer,
+                start: "top top",
+                end: () => `+=${getScrollAmount() * -1}`,
+                pin: true,
+                animation: tween,
+                scrub: 1,
+                invalidateOnRefresh: true
+            });
+
+            // Parallax image scaling inside horizontal scroll (updated to include .video-frame video)
+            gsap.utils.toArray('.photo-frame img, .photo-frame video, .video-frame video').forEach(el => {
+                gsap.fromTo(el, 
+                    { scale: 1.15 },
+                    {
+                        scale: 1,
+                        scrollTrigger: {
+                            trigger: el.closest('.horizontal-panel'),
+                            start: "left right",
+                            end: "right left",
+                            containerAnimation: tween,
+                            scrub: true
+                        }
+                    }
+                );
+            });
+
+            // Reveal Animation for Finale Box
+            ScrollTrigger.create({
+                trigger: "#finale",
+                start: "top 60%",
+                onEnter: () => {
+                    document.querySelector('.message-box').style.opacity = '1';
+                    document.querySelector('.message-box').style.transform = 'translateY(0)';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
